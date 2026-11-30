@@ -1,0 +1,31 @@
+from bot.keyboards.callbacks import (
+    AdmCB,
+    BcCB,
+    ChanActCB,
+    LinkCB,
+    ListCB,
+    NavCB,
+    ProtCB,
+    SetCB,
+    StatCB,
+    UserByeCB,
+    UserCapCB,
+    UserOpCB,
+    WelCB,
+)
+
+__all__ = [
+    "AdmCB",
+    "BcCB",
+    "ChanActCB",
+    "LinkCB",
+    "ListCB",
+    "NavCB",
+    "ProtCB",
+    "SetCB",
+    "StatCB",
+    "UserByeCB",
+    "UserCapCB",
+    "UserOpCB",
+    "WelCB",
+]
