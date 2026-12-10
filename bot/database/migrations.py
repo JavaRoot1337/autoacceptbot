@@ -6,9 +6,9 @@ from bot.database.connection import Database
 DEFAULT_CAPTCHA = json.dumps(
     {
         "enabled": False,
-        "type": "button",  # button | random | math
+        "type": "button",
         "timeout_sec": 600,
-        "timeout_action": "decline",  # decline | remind_decline
+        "timeout_action": "decline",
         "auto_delete_sec": 5,
     }
 )
@@ -19,9 +19,9 @@ DEFAULT_FILTERS = json.dumps(
         "stop_words": [],
         "regex_patterns": [],
         "block_foreign_scripts": False,
-        "action": "decline",  # decline | hold
-        "cooldown_max": 0,  # 0 = disabled; >0 max rejoins per 24h
-        "cooldown_action": "decline",  # decline | hold
+        "action": "decline",
+        "cooldown_max": 0,
+        "cooldown_action": "decline",
     }
 )
 
@@ -30,7 +30,7 @@ DEFAULT_ANTIRAID = json.dumps(
         "enabled": True,
         "threshold": 50,
         "window_sec": 60,
-        "action": "hold",  # hold | captcha
+        "action": "hold",
     }
 )
 
