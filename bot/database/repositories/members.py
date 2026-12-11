@@ -16,7 +16,7 @@ class MemberRepo:
         if existing is not None:
             return
 
-        # Recover invite_link_id from last approved join request if Telegram didn't pass it
+
         if invite_link_id is None:
             row = await self.db.fetchone(
                 """
