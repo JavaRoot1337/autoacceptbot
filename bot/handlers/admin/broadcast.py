@@ -35,7 +35,7 @@ async def _show_step2(user_id: int, state: FSMContext, user_repo: UserRepo, ui: 
     recipients = len(await user_repo.get_segment_user_ids(segment))
 
     text = (
-        "<b>Новая рассылка — шаг 2 из 3</b>\n\n"
+        "<b>Новая рассылка - шаг 2 из 3</b>\n\n"
         f"Сегмент: {esc(seg_label)}\n"
         f"Получателей: {fmt_num(recipients)}\n"
         f"Кнопки: {btns_cnt if btns_cnt else 'Нет'}\n"
@@ -53,7 +53,7 @@ async def on_nav_bc(
     await cq.answer()
     _, reachable = await user_repo.count_totals()
     text = (
-        "<b>Новая рассылка — шаг 1 из 3</b>\n"
+        "<b>Новая рассылка - шаг 1 из 3</b>\n"
         "Выберите аудиторию:\n\n"
         f"Всего в базе: {fmt_num(reachable)} доступных контактов."
     )
@@ -226,7 +226,7 @@ async def on_bc_action(
         await state.set_state(AdminStates.waiting_bc_autodel)
         await ui.show_screen(
             cq.from_user.id,
-            "Через сколько часов удалить сообщения рассылки? Отправьте число (<code>0</code> — выкл).",
+            "Через сколько часов удалить сообщения рассылки? Отправьте число (<code>0</code> - выкл).",
             kb_cancel("bc"),
             prefer,
         )
@@ -300,7 +300,7 @@ async def on_bc_autodel_input(
         return
     await ui.delete_user_message(message)
     if not message.text.strip().isdigit():
-        await ui.show_screen(message.from_user.id, "Нужно целое число часов (0 — выкл).", kb_cancel("bc"))
+        await ui.show_screen(message.from_user.id, "Нужно целое число часов (0 - выкл).", kb_cancel("bc"))
         return
     await state.update_data(delete_hours=int(message.text.strip()))
     await state.set_state(None)
