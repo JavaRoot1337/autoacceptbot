@@ -53,7 +53,7 @@ class RequestRepo:
         captcha_data: dict[str, Any] | None = None,
     ) -> JoinRequestRecord:
         now = datetime.now(UTC).isoformat()
-        # Close any superseded open requests for the same (chat_id, user_id)
+
         await self.db.execute(
             """
             UPDATE join_requests
