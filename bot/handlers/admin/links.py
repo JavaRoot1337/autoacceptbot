@@ -43,7 +43,7 @@ async def show_links_screen(
     ]
 
     ch = await channel_repo.get(chat_id) if chat_id != 0 else None
-    header = f"Ссылки — {esc(ch.title)}" if ch else "Все ссылки"
+    header = f"Ссылки - {esc(ch.title)}" if ch else "Все ссылки"
     lines = [f"<b>{header}</b>\n"]
     if not stats:
         lines.append("Инвайт-ссылок пока нет.")
@@ -170,7 +170,7 @@ async def on_link_action(
         await state.set_state(AdminStates.waiting_link_limit)
         await ui.show_screen(
             cq.from_user.id,
-            "Отправьте лимит одобренных заявок для авто-отзыва ссылки (<code>0</code> — без лимита).",
+            "Отправьте лимит одобренных заявок для авто-отзыва ссылки (<code>0</code> - без лимита).",
             kb_cancel("ch_links", link.chat_id),
             prefer,
         )
