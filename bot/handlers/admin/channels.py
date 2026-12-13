@@ -72,10 +72,10 @@ async def _show_channels_list(
         mode_lbl = MODE_LABELS.get(ch.mode, ch.mode)
         if ch.mode == "hold":
             buf = await request_repo.count_hold(ch.chat_id)
-            lines.append(f"{dot} {esc(ch.title)} — {mode_lbl} | буфер: {buf}")
+            lines.append(f"{dot} {esc(ch.title)} - {mode_lbl} | буфер: {buf}")
         else:
             st = await request_repo.count_stats(since_iso=today_iso, chat_id=ch.chat_id)
-            lines.append(f"{dot} {esc(ch.title)} — {mode_lbl} | сегодня: {st['total']}")
+            lines.append(f"{dot} {esc(ch.title)} - {mode_lbl} | сегодня: {st['total']}")
 
     lines.append(
         "\nЧтобы добавить канал, назначьте бота администратором с правом «Пригласительные ссылки»."
@@ -124,11 +124,11 @@ async def show_channel_card(
 async def show_mode_screen(user_id: int, ch: Channel, ui: UIManager, prefer: Message | None = None) -> None:
     mode_lbl = MODE_LABELS.get(ch.mode, ch.mode)
     text = (
-        f"<b>Режим приёма — {esc(ch.title)}</b>\n"
+        f"<b>Режим приёма - {esc(ch.title)}</b>\n"
         f"Текущий: {mode_lbl}\n\n"
-        "• Мгновенный — одобрение сразу через очередь.\n"
-        "• Отложенный — одобрение через заданный интервал.\n"
-        "• Пауза — заявки копятся в буфере до ручного решения."
+        "• Мгновенный - одобрение сразу через очередь.\n"
+        "• Отложенный - одобрение через заданный интервал.\n"
+        "• Пауза - заявки копятся в буфере до ручного решения."
     )
     await ui.show_screen(user_id, text, kb_channel_mode(ch), prefer)
 
@@ -136,9 +136,9 @@ async def show_mode_screen(user_id: int, ch: Channel, ui: UIManager, prefer: Mes
 async def show_schedule_screen(user_id: int, ch: Channel, ui: UIManager, prefer: Message | None = None) -> None:
     wh = ch.work_hours
     wh_lbl = f"{wh.get('start', '09:00')} – {wh.get('end', '23:00')} ({ch.timezone})" if wh.get("enabled") else "Круглосуточно"
-    outside = "копить и принять утром" if wh.get("enabled") else "—"
+    outside = "копить и принять утром" if wh.get("enabled") else "-"
     text = (
-        f"<b>Задержка и график — {esc(ch.title)}</b>\n\n"
+        f"<b>Задержка и график - {esc(ch.title)}</b>\n\n"
         f"Задержка: {format_delay_label(ch.delay_min, ch.delay_max)}\n"
         f"Окно работы: {wh_lbl}\n"
         f"Вне окна: {outside}"
@@ -156,10 +156,10 @@ async def show_buffer_screen(
         ago_sec = max(0, int((datetime.now(UTC) - datetime.fromisoformat(oldest.created_at)).total_seconds()))
         oldest_line = f"Самая старая заявка: {dt.strftime('%H:%M')} ({fmt_duration(ago_sec)} назад)"
     else:
-        oldest_line = "Самая старая заявка: —"
+        oldest_line = "Самая старая заявка: -"
 
     text = (
-        f"<b>Буфер заявок — {esc(ch.title)}</b>\n\n"
+        f"<b>Буфер заявок - {esc(ch.title)}</b>\n\n"
         f"Ожидают решения: {cnt}\n"
         f"{oldest_line}"
     )
@@ -331,7 +331,7 @@ async def on_channel_action(
         label = "в час" if act == "hlim" else "в сутки"
         await ui.show_screen(
             cq.from_user.id,
-            f"Отправьте максимальное число одобрений {label} (0 — выключить лимит).",
+            f"Отправьте максимальное число одобрений {label} (0 - выключить лимит).",
             kb_cancel("ch_mode", ch.chat_id),
             prefer,
         )
