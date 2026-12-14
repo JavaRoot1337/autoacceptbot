@@ -37,7 +37,7 @@ async def show_settings_screen(
     text = (
         "<b>Настройки бота</b>\n\n"
         f"Автоотчёт владельцу: {rep_lbl}\n"
-        f"Лог-чат: <code>{log_chat if log_chat else '—'}</code>\n"
+        f"Лог-чат: <code>{log_chat if log_chat else '-'}</code>\n"
         f"Тихие уведомления: {quiet_lbl}\n"
         f"Автобэкап БД: {ab_lbl}\n"
         f"Размер БД: {db_size_mb:.2f} МБ"
