@@ -73,7 +73,7 @@ async def show_stats_screen(
     ch_title = "Все каналы" if chat_id == 0 else next((c.title for c in channels if c.chat_id == chat_id), str(chat_id))
 
     text = (
-        f"<b>Статистика — {esc(ch_title)} ({PERIOD_NAMES.get(period, period)})</b>\n\n"
+        f"<b>Статистика - {esc(ch_title)} ({PERIOD_NAMES.get(period, period)})</b>\n\n"
         f"Заявок: {fmt_num(st['total'])}\n"
         f"Одобрено: {fmt_num(approved)} | Отклонено: {fmt_num(st['declined'])} | В буфере: {fmt_num(st['buffered'])}\n"
         f"Отписок: {fmt_num(left_cnt)} | Удержание: {retention}%\n"
