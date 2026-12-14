@@ -36,7 +36,7 @@ async def show_captcha_screen(user_id: int, ch: Channel, ui: UIManager, prefer: 
     del_lbl = f"Да (через {autodel} сек)" if autodel > 0 else "Нет"
 
     text = (
-        f"<b>Капча — {esc(ch.title)}</b>\n\n"
+        f"<b>Капча - {esc(ch.title)}</b>\n\n"
         f"Статус: {st}\n"
         f"Тип: {ctype}\n"
         f"Таймаут: {timeout_m} мин\n"
@@ -48,9 +48,9 @@ async def show_captcha_screen(user_id: int, ch: Channel, ui: UIManager, prefer: 
 
 async def show_op_screen(user_id: int, ch: Channel, ui: UIManager, prefer: Message | None = None) -> None:
     st = "Вкл" if ch.op_enabled else "Выкл"
-    lines = [f"<b>Обязательная подписка — {esc(ch.title)}</b>\n", f"Статус: {st}", "Подключённые каналы:"]
+    lines = [f"<b>Обязательная подписка - {esc(ch.title)}</b>\n", f"Статус: {st}", "Подключённые каналы:"]
     if not ch.op_channels:
-        lines.append("— Нет каналов")
+        lines.append("- Нет каналов")
     else:
         for i, sp in enumerate(ch.op_channels, start=1):
             lines.append(f"{i}. {esc(str(sp.get('title', '')))} (<code>{sp.get('chat_id')}</code>)")
@@ -73,7 +73,7 @@ async def show_filters_screen(user_id: int, ch: Channel, ui: UIManager, prefer: 
     cd_lbl = f"макс. {cd} входа / 24 ч" if cd > 0 else "Выкл"
 
     text = (
-        f"<b>Фильтры и анти-рейд — {esc(ch.title)}</b>\n\n"
+        f"<b>Фильтры и анти-рейд - {esc(ch.title)}</b>\n\n"
         f"Анти-рейд: {ar_on} ({ar.get('threshold', 50)} заявок / {ar.get('window_sec', 60)} сек -> {ar_act})\n"
         f"Без @username: {req_un}\n"
         f"Стоп-слова / regex: {len(sw) + len(rx)} шт -> {act_lbl}\n"
@@ -302,7 +302,7 @@ async def on_prot_action(
         await state.set_state(AdminStates.waiting_cooldown)
         await ui.show_screen(
             cq.from_user.id,
-            "Отправьте лимит повторных вступлений за 24 часа (например, <code>2</code>; <code>0</code> — выключить).",
+            "Отправьте лимит повторных вступлений за 24 часа (например, <code>2</code>; <code>0</code> - выключить).",
             kb_cancel("ch_flt", ch.chat_id),
             prefer,
         )
@@ -470,8 +470,8 @@ async def on_nav_lists(cq: CallbackQuery, state: FSMContext, ui: UIManager) -> N
     await ui.show_screen(
         cq.from_user.id,
         "<b>Чёрный и белый списки</b>\n\n"
-        "• Чёрный список — мгновенный отказ без сообщений.\n"
-        "• Белый список — мгновенный приём без проверок и задержек.",
+        "• Чёрный список - мгновенный отказ без сообщений.\n"
+        "• Белый список - мгновенный приём без проверок и задержек.",
         kb_lists_home(),
         cq.message if isinstance(cq.message, Message) else None,
     )
